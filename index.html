@@ -4,19 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="RwSuUHrgeCWKpy7skGHS-DHBYOfxgXu9vYkWYDtIieA" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Web Tools Hub</title>
+  <title>Free Online Tools</title>
   <style>
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
     body { margin: 0; background: #0f172a; color: #f8fafc; padding: 20px; }
     .wrap { max-width: 680px; margin: 0 auto; }
     h1 { text-align: center; margin-bottom: 6px; }
     .sub { text-align: center; color: #94a3b8; margin-bottom: 24px; }
-    .card { background: #1e293b; border-radius: 14px; padding: 18px; margin-bottom: 18px; border: 1px solid #334155; }
+    .card { background: #1e293b; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     h2 { margin: 0 0 12px; font-size: 18px; color: #38bdf8; }
-    input, button { width: 100%; padding: 12px; border-radius: 10px; border: none; font-size: 15px; margin-top: 8px; }
-    input { background: #0f172a; color: #fff; border: 1px solid #475569; }
-    button { background: #22c55e; color: #052e16; font-weight: bold; cursor: pointer; }
-    .out { margin-top: 12px; padding: 12px; border-radius: 10px; background: #0f172a; color: #a7f3d0; min-height: 44px; word-break: break-all; }
+    label { display: block; margin-bottom: 6px; color: #cbd5e1; font-size: 14px; }
+    input, textarea, button {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; font-size: 15px;
+    }
+    input, textarea { background: #0f172a; color: #f8fafc; margin-bottom: 10px; }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+      background: #22c55e; color: #052e16; font-weight: bold; border: none; cursor: pointer;
+    }
+    .out {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: #0f172a; color: #e2e8f0; font-size: 14px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    footer {
+      text-align: center; color: #94a3b8; font-size: 13px;
+      margin-top: 24px; padding-top: 14px; border-top: 1px solid #1e293b;
+    }
+    footer a { color: #38bdf8; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -26,7 +41,7 @@
 
     <div class="card">
       <h2>Age Calculator</h2>
-      <label>Select Date of Birth</label>
+      <label for="dob">Select Date of Birth</label>
       <input type="date" id="dob" />
       <button onclick="calcAge()">Calculate Age</button>
       <div class="out" id="ageOut">Your age will appear here.</div>
@@ -34,32 +49,85 @@
 
     <div class="card">
       <h2>Strong Password Generator</h2>
-      <button onclick="makePass()">Generate Password</button>
+      <button onclick="genPass()">Generate Password</button>
       <div class="out" id="passOut">Click button to generate a password.</div>
     </div>
+
+    <div class="card">
+      <h2>Word Counter</h2>
+      <textarea id="wcInput" placeholder="Type or paste text here..." oninput="countWords()"></textarea>
+      <div class="out" id="wcOut">Words: 0 | Characters: 0</div>
+    </div>
+
+    <div class="card">
+      <h2>Percentage Calculator</h2>
+      <div class="row">
+        <div>
+          <label for="partVal">Part / Obtained</label>
+          <input type="number" id="partVal" placeholder="e.g. 450" />
+        </div>
+        <div>
+          <label for="totalVal">Total</label>
+          <input type="number" id="totalVal" placeholder="e.g. 500" />
+        </div>
+      </div>
+      <button onclick="calcPercent()">Calculate Percentage</button>
+      <div class="out" id="pctOut">Percentage will appear here.</div>
+    </div>
+
+    <footer>
+      <p>Free Online Tools Hub • <a href="#privacy" onclick="showPrivacy(event)">Privacy Policy</a></p>
+      <p id="privacyBox" style="display:none;">All tools run locally in your browser. No personal data or text is stored on any server.</p>
+    </footer>
   </div>
 
   <script>
     function calcAge() {
       const val = document.getElementById("dob").value;
       const out = document.getElementById("ageOut");
-      if (!val) { out.textContent = "Please choose your birth date."; return; }
+      if (!val) { out.textContent = "Please select a date of birth."; return; }
       const dob = new Date(val);
       const now = new Date();
       let years = now.getFullYear() - dob.getFullYear();
       const m = now.getMonth() - dob.getMonth();
       if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) years--;
-      out.textContent = "You are " + Math.max(0, years) + " years old.";
+      out.textContent = "You are " + years + " years old.";
     }
 
-    function makePass() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
-      let res = "";
+    function genPass() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*";
+      let pass = "";
       for (let i = 0; i < 14; i++) {
-        res += chars[Math.floor(Math.random() * chars.length)];
+        pass += chars[Math.floor(Math.random() * chars.length)];
       }
-      document.getElementById("passOut").textContent = res;
+      document.getElementById("passOut").textContent = pass;
+    }
+
+    function countWords() {
+      const text = document.getElementById("wcInput").value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const chars = document.getElementById("wcInput").value.length;
+      document.getElementById("wcOut").textContent = `Words: ${words} | Characters: ${chars}`;
+    }
+
+    function calcPercent() {
+      const part = parseFloat(document.getElementById("partVal").value);
+      const total = parseFloat(document.getElementById("totalVal").value);
+      const out = document.getElementById("pctOut");
+      if (isNaN(part) || isNaN(total) || total === 0) {
+        out.textContent = "Enter valid numbers (Total must not be 0).";
+        return;
+      }
+      const pct = ((part / total) * 100).toFixed(2);
+      out.textContent = `Result: ${pct}%`;
+    }
+
+    function showPrivacy(e) {
+      e.preventDefault();
+      const box = document.getElementById("privacyBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
     }
   </script>
 </body>
 </html>
+
