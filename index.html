@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Web Tools Hub</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 20px; }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    h1 { text-align: center; margin-bottom: 6px; }
+    .sub { text-align: center; color: #94a3b8; margin-bottom: 24px; }
+    .card { background: #1e293b; border-radius: 14px; padding: 18px; margin-bottom: 18px; border: 1px solid #334155; }
+    h2 { margin: 0 0 12px; font-size: 18px; color: #38bdf8; }
+    input, button { width: 100%; padding: 12px; border-radius: 10px; border: none; font-size: 15px; margin-top: 8px; }
+    input { background: #0f172a; color: #fff; border: 1px solid #475569; }
+    button { background: #22c55e; color: #052e16; font-weight: bold; cursor: pointer; }
+    .out { margin-top: 12px; padding: 12px; border-radius: 10px; background: #0f172a; color: #a7f3d0; min-height: 44px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Free Online Tools</h1>
+    <p class="sub">Fast, clean, and free browser utilities</p>
+
+    <div class="card">
+      <h2>Age Calculator</h2>
+      <label>Select Date of Birth</label>
+      <input type="date" id="dob" />
+      <button onclick="calcAge()">Calculate Age</button>
+      <div class="out" id="ageOut">Your age will appear here.</div>
+    </div>
+
+    <div class="card">
+      <h2>Strong Password Generator</h2>
+      <button onclick="makePass()">Generate Password</button>
+      <div class="out" id="passOut">Click button to generate a password.</div>
+    </div>
+  </div>
+
+  <script>
+    function calcAge() {
+      const val = document.getElementById("dob").value;
+      const out = document.getElementById("ageOut");
+      if (!val) { out.textContent = "Please choose your birth date."; return; }
+      const dob = new Date(val);
+      const now = new Date();
+      let years = now.getFullYear() - dob.getFullYear();
+      const m = now.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) years--;
+      out.textContent = "You are " + Math.max(0, years) + " years old.";
+    }
+
+    function makePass() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+      let res = "";
+      for (let i = 0; i < 14; i++) {
+        res += chars[Math.floor(Math.random() * chars.length)];
+      }
+      document.getElementById("passOut").textContent = res;
+    }
+  </script>
+</body>
+</html>
